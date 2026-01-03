@@ -6,7 +6,7 @@ model = joblib.load("logistic_model.pkl")
 scaler = joblib.load("scaler.pkl")
 train_columns = joblib.load("columns.pkl")
 
-st.title("Heart Stroke Prediction by akarsh")
+st.title("Heart Stroke Prediction")
 st.markdown("Provide the following details to check your heart stroke risk:")
 
 # Collect user input
@@ -22,7 +22,9 @@ exercise_angina = st.selectbox("Exercise-Induced Angina", ["Y", "N"])
 oldpeak = st.slider("Oldpeak (ST Depression)", 0.0, 6.0, 1.0)
 st_slope = st.selectbox("ST Slope", ["Up", "Flat", "Down"])
 
-cat_columns = ['Sex', 'ChestPainType', 'RestingECG', 'ExerciseAngina', 'ST_Slope']
+cat_columns = [
+    'Sex', 'ChestPainType', 'RestingECG', 'ExerciseAngina', 'ST_Slope'
+]
 num_columns = ['Age', 'RestingBP', 'Cholesterol', 'MaxHR', 'Oldpeak']
 
 input_data = pd.DataFrame([{
@@ -48,7 +50,7 @@ input_data = input_data.reindex(columns=train_columns, fill_value=0)
 prediction = model.predict(input_data)[0]
 
 if st.button("Predict"):
-    prediction = model.predict(input_data)[0]
+    #prediction = model.predict(input_data)[0]
 
     if prediction == 1:
         st.error("⚠️ High Risk of Heart Disease")
